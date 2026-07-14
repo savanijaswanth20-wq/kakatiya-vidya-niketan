@@ -1,0 +1,123 @@
+{
+  "collections": {
+    "students": {
+      "description": "Registered students database including subjects, DOB, parent contacts, marks, and attendance details.",
+      "fields": {
+        "id": "string (unique identifier)",
+        "admissionNo": "string (Admission ID)",
+        "name": "string (Full Name)",
+        "dob": "string (YYYY-MM-DD)",
+        "gender": "string",
+        "bloodGroup": "string",
+        "aadhaar": "string",
+        "photoUrl": "string (Firebase Storage URL)",
+        "fatherName": "string",
+        "motherName": "string",
+        "mobile": "string (Primary Mobile)",
+        "email": "string (Parent Email)",
+        "occupation": "string",
+        "address": "string",
+        "prevSchool": "string",
+        "prevClass": "string",
+        "tcNumber": "string",
+        "admissionDate": "string",
+        "currentClass": "string",
+        "subjects": "array of strings",
+        "subjectMarks": "map (subject -> score)",
+        "attendanceStatus": "string"
+      },
+      "indexes": [
+        {
+          "fields": ["admissionNo"],
+          "unique": true
+        }
+      ]
+    },
+    "admissions": {
+      "description": "Online admission applications submitted by parents.",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "dob": "string",
+        "gender": "string",
+        "className": "string",
+        "parentName": "string",
+        "parentEmail": "string",
+        "parentPhone": "string",
+        "address": "string",
+        "status": "string (Pending/Approved/Rejected)",
+        "submittedAt": "timestamp",
+        "documentUrls": "array of strings (Firebase Storage URLs)"
+      }
+    },
+    "attendance": {
+      "description": "Daily student attendance records tracked by admin/teachers.",
+      "fields": {
+        "id": "string (class_date index key)",
+        "className": "string",
+        "date": "string (YYYY-MM-DD)",
+        "records": "map of student AdmissionNo -> status (Present/Absent/Late)"
+      }
+    },
+    "marks": {
+      "description": "Detailed exam scores indexed by student and sub-assessments.",
+      "fields": {
+        "id": "string",
+        "studentAdmissionNo": "string",
+        "subject": "string",
+        "examType": "string",
+        "marksObtained": "number",
+        "maxMarks": "number",
+        "remarks": "string",
+        "updatedAt": "timestamp"
+      }
+    },
+    "fees": {
+      "description": "Fees parameters, templates, collections, and automated balance schedules.",
+      "fields": {
+        "id": "string",
+        "admissionNo": "string",
+        "studentName": "string",
+        "className": "string",
+        "parentPhone": "string",
+        "parentEmail": "string",
+        "totalFee": "number",
+        "paidFee": "number",
+        "pendingAmount": "number",
+        "isPaid": "boolean",
+        "whatsappAlertsCount": "number",
+        "emailAlertsCount": "number",
+        "history": "array of maps (amount, date, receiptNo)"
+      }
+    },
+    "notifications": {
+      "description": "Direct broadcast notifications, SMS logs, circulars, and reminders dispatched.",
+      "fields": {
+        "id": "string",
+        "studentAdmissionNo": "string",
+        "type": "string (Email/WhatsApp/SMS)",
+        "title": "string",
+        "content": "string",
+        "date": "string",
+        "timestamp": "string",
+        "read": "boolean"
+      }
+    },
+    "events": {
+      "description": "School events, dynamic announcements, calendar items, and downloadable pdf circulars.",
+      "fields": {
+        "id": "string",
+        "title": "string",
+        "description": "string",
+        "date": "string",
+        "time": "string",
+        "venue": "string",
+        "category": "string",
+        "priority": "string",
+        "image": "string (Firebase Storage URL)",
+        "pdfUrl": "string (Firebase Storage URL)",
+        "isPublished": "boolean"
+      }
+    }
+  }
+}
